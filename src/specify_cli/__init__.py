@@ -7,6 +7,7 @@
 #     "platformdirs",
 #     "readchar",
 #     "httpx",
+#     "truststore",
 # ]
 # ///
 """
@@ -213,6 +214,12 @@ AGENT_CONFIG = {
         "folder": ".shai/",
         "install_url": "https://github.com/ovh/shai",
         "requires_cli": True,
+    },
+    "antigravity": {
+        "name": "Antigravity",
+        "folder": ".gemini/",
+        "install_url": None,
+        "requires_cli": False,
     },
 }
 
@@ -656,7 +663,10 @@ def download_template_from_github(ai_assistant: str, download_dir: Path, *, scri
         raise typer.Exit(1)
 
     assets = release_data.get("assets", [])
-    pattern = f"spec-kit-template-{ai_assistant}-{script_type}"
+    
+    # Map antigravity to gemini template for now
+    template_assistant = "gemini" if ai_assistant == "antigravity" else ai_assistant
+    pattern = f"spec-kit-template-{template_assistant}-{script_type}"
     matching_assets = [
         asset for asset in assets
         if pattern in asset["name"] and asset["name"].endswith(".zip")
